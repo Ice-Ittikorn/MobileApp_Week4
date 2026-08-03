@@ -47,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: const Text('Green Market'),
+        title: const Text('Dev by Ittikorn Tongsima'),
         actions: [
           IconButton(
             icon: const Icon(Icons.search),
