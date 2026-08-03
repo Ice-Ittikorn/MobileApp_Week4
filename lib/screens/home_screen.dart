@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../widgets/item_card.dart';
+import '../widgets/user_profile_card.dart';
 import 'detail_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -42,6 +43,50 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  Widget _buildBody() {
+    switch (_selectedIndex) {
+      case 1:
+        return const Center(child: Text('ค้นหาสินค้า'));
+      case 2:
+        return Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: UserProfileCard(
+              name: 'Ittikorn Tongsima',
+              email: 'ittikorntongsima@gmail.com',
+              postsCount: 12,
+              followersCount: 340,
+              followingCount: 180,
+            ),
+          ),
+        );
+      default:
+        return ListView.builder(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          itemCount: _items.length,
+          itemBuilder: (context, index) {
+            final item = _items[index];
+            return ItemCard(
+              title: item['title'],
+              subtitle: item['subtitle'],
+              icon: item['icon'],
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => DetailScreen(
+                      title: item['title'],
+                      subtitle: item['subtitle'],
+                    ),
+                  ),
+                );
+              },
+            );
+          },
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -56,29 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ],
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        itemCount: _items.length,
-        itemBuilder: (context, index) {
-          final item = _items[index];
-          return ItemCard(
-            title: item['title'],
-            subtitle: item['subtitle'],
-            icon: item['icon'],
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => DetailScreen(
-                    title: item['title'],
-                    subtitle: item['subtitle'],
-                  ),
-                ),
-              );
-            },
-          );
-        },
-      ),
+      body: _buildBody(),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           ScaffoldMessenger.of(context).showSnackBar(
