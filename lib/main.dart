@@ -60,7 +60,7 @@ class MyApp extends StatelessWidget {
       //   Light Mode -> ใช้ theme
       //   Dark Mode  -> ใช้ darkTheme
       // --------------------------------------------------------------
-      themeMode: ThemeMode.system,
+      themeMode: ThemeMode.dark,
 
       // หน้าแรกของแอป
       home: const HomeScreen(),
